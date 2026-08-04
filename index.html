@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ntfy Sender - Push Notification Client</title>
+  
+  <!-- Google Fonts - Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card notification-card">
+      <div class="card-content">
+        <!-- Header -->
+        <header class="card-header">
+          <i class="material-icons header-icon">notifications_active</i>
+          <h1 class="card-title">ntfy Sender</h1>
+          <p class="card-subtitle">Send push notifications via ntfy.sh</p>
+        </header>
+
+        <!-- Notification Form -->
+        <form id="notification-form" novalidate>
+          <!-- Required Fields -->
+          <section class="form-section">
+            <h2 class="section-title">Required Fields</h2>
+            
+            <div class="input-field">
+              <i class="material-icons prefix">label</i>
+              <input type="text" id="topic" name="topic" required>
+              <label for="topic">Topic *</label>
+              <span class="helper-text" data-error="Topic is required">The channel name to publish to</span>
+            </div>
+
+            <div class="input-field">
+              <i class="material-icons prefix">message</i>
+              <textarea id="message" name="message" class="materialize-textarea" required></textarea>
+              <label for="message">Message *</label>
+              <span class="helper-text" data-error="Message is required">The notification message content</span>
+            </div>
+          </section>
+
+          <!-- Advanced Options (Collapsible) -->
+          <section class="form-section">
+            <button type="button" class="btn-flat waves-effect advanced-toggle" id="advanced-toggle">
+              <i class="material-icons left">expand_more</i>
+              Advanced Options
+            </button>
+
+            <div class="advanced-options" id="advanced-options">
+              <div class="input-field">
+                <i class="material-icons prefix">title</i>
+                <input type="text" id="title" name="title">
+                <label for="title">Title</label>
+                <span class="helper-text">Optional notification title</span>
+              </div>
+
+              <div class="input-field">
+                <i class="material-icons prefix">priority_high</i>
+                <select id="priority" name="priority">
+                  <option value="" selected>Default</option>
+                  <option value="max">Max (urgent)</option>
+                  <option value="high">High</option>
+                  <option value="default">Default</option>
+                  <option value="low">Low</option>
+                  <option value="min">Min (silent)</option>
+                </select>
+                <label for="priority">Priority</label>
+              </div>
+
+              <div class="input-field">
+                <i class="material-icons prefix">local_offer</i>
+                <input type="text" id="tags" name="tags">
+                <label for="tags">Tags / Emojis</label>
+                <span class="helper-text">Comma-separated tags (e.g., warning,skull)</span>
+              </div>
+
+              <div class="input-field">
+                <i class="material-icons prefix">link</i>
+                <input type="url" id="click-url" name="click-url">
+                <label for="click-url">Click URL</label>
+                <span class="helper-text">URL to open when notification is clicked</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="submit" class="btn waves-effect waves-light submit-btn" id="submit-btn">
+              <span class="btn-text">Send Notification</span>
+              <i class="material-icons right">send</i>
+            </button>
+            <div class="preloader-wrapper small active spinner" id="loading-spinner">
+              <div class="spinner-layer spinner-white-only">
+                <div class="circle-clipper left">
+                  <div class="circle"></div>
+                </div>
+                <div class="gap-patch">
+                  <div class="circle"></div>
+                </div>
+                <div class="circle-clipper right">
+                  <div class="circle"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer-text">
+      <p>
+        Powered by <a href="https://ntfy.sh" target="_blank" rel="noopener noreferrer">ntfy.sh</a> 
+        — Open source push notifications
+      </p>
+    </footer>
+  </main>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>

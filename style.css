@@ -1,0 +1,425 @@
+/* ========================================
+   ntfy Sender - Stylesheet
+   A clean, Material Design inspired layout
+   ======================================== */
+
+/* ----------------------------------------
+   CSS Custom Properties (Design Tokens)
+   ---------------------------------------- */
+:root {
+  --color-primary: #6200ee;
+  --color-primary-dark: #3700b3;
+  --color-secondary: #03dac6;
+  --color-background: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-error: #b00020;
+  --color-success: #00c853;
+  --color-text-primary: rgba(0, 0, 0, 0.87);
+  --color-text-secondary: rgba(0, 0, 0, 0.6);
+  --color-text-hint: rgba(0, 0, 0, 0.38);
+  
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  --border-radius: 8px;
+  --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/* ----------------------------------------
+   Base Styles
+   ---------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ----------------------------------------
+   Main Container
+   ---------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ----------------------------------------
+   Card Component
+   ---------------------------------------- */
+.notification-card {
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow var(--transition-normal);
+  overflow: hidden;
+}
+
+.notification-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.notification-card .card-content {
+  padding: var(--spacing-lg);
+}
+
+/* ----------------------------------------
+   Card Header
+   ---------------------------------------- */
+.card-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.header-icon {
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.card-title {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: var(--spacing-xs) 0;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ----------------------------------------
+   Form Sections
+   ---------------------------------------- */
+.form-section {
+  margin-bottom: var(--spacing-md);
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ----------------------------------------
+   Input Fields Overrides
+   ---------------------------------------- */
+.input-field {
+  margin-bottom: var(--spacing-md);
+}
+
+.input-field .prefix {
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.input-field .prefix.active {
+  color: var(--color-primary);
+}
+
+.input-field input:focus,
+.input-field textarea:focus {
+  border-bottom-color: var(--color-primary) !important;
+  box-shadow: 0 1px 0 0 var(--color-primary) !important;
+}
+
+.input-field input:focus + label,
+.input-field textarea:focus + label {
+  color: var(--color-primary) !important;
+}
+
+.input-field input.invalid,
+.input-field textarea.invalid {
+  border-bottom-color: var(--color-error) !important;
+  box-shadow: 0 1px 0 0 var(--color-error) !important;
+}
+
+.input-field input.valid,
+.input-field textarea.valid {
+  border-bottom-color: var(--color-success) !important;
+  box-shadow: 0 1px 0 0 var(--color-success) !important;
+}
+
+.input-field .helper-text {
+  color: var(--color-text-hint);
+  font-size: 0.75rem;
+}
+
+/* Textarea specific */
+.input-field textarea.materialize-textarea {
+  min-height: 100px;
+  padding-top: 0.8rem;
+}
+
+/* Select dropdown */
+.select-wrapper input.select-dropdown {
+  border-bottom-color: rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-content li > a,
+.dropdown-content li > span {
+  color: var(--color-text-primary);
+}
+
+/* ----------------------------------------
+   Advanced Options Toggle
+   ---------------------------------------- */
+.advanced-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+  text-transform: none;
+  transition: color var(--transition-fast);
+}
+
+.advanced-toggle:hover {
+  color: var(--color-primary);
+  background-color: rgba(98, 0, 238, 0.04);
+}
+
+.advanced-toggle .material-icons {
+  transition: transform var(--transition-normal);
+}
+
+.advanced-toggle.expanded .material-icons {
+  transform: rotate(180deg);
+}
+
+/* Advanced Options Container */
+.advanced-options {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height var(--transition-normal), 
+              opacity var(--transition-normal),
+              padding var(--transition-normal);
+  padding: 0;
+}
+
+.advanced-options.visible {
+  max-height: 600px;
+  opacity: 1;
+  padding-top: var(--spacing-sm);
+}
+
+/* ----------------------------------------
+   Form Actions / Submit Button
+   ---------------------------------------- */
+.form-actions {
+  margin-top: var(--spacing-lg);
+  text-align: center;
+  position: relative;
+}
+
+.submit-btn {
+  background-color: var(--color-primary);
+  border-radius: var(--border-radius);
+  height: 48px;
+  padding: 0 var(--spacing-lg);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  transition: background-color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.submit-btn:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 4px 8px rgba(98, 0, 238, 0.3);
+}
+
+.submit-btn:focus {
+  background-color: var(--color-primary-dark);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+.submit-btn.disabled,
+.submit-btn:disabled {
+  background-color: var(--color-primary) !important;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.submit-btn.loading .btn-text {
+  opacity: 0;
+}
+
+.submit-btn.loading .material-icons {
+  display: none;
+}
+
+/* Loading Spinner */
+.spinner {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.submit-btn.loading + .spinner {
+  display: block;
+}
+
+/* ----------------------------------------
+   Footer
+   ---------------------------------------- */
+.page-footer-text {
+  text-align: center;
+  margin-top: var(--spacing-md);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+}
+
+.page-footer-text a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.page-footer-text a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ----------------------------------------
+   Toast / Snackbar Customization
+   ---------------------------------------- */
+#toast-container {
+  top: auto !important;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  right: auto !important;
+}
+
+.toast {
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.toast.success {
+  background-color: var(--color-success);
+}
+
+.toast.error {
+  background-color: var(--color-error);
+}
+
+/* ----------------------------------------
+   Responsive Design
+   ---------------------------------------- */
+@media screen and (max-width: 600px) {
+  body {
+    padding: var(--spacing-sm);
+    justify-content: flex-start;
+    padding-top: var(--spacing-lg);
+  }
+  
+  .notification-card .card-content {
+    padding: var(--spacing-md);
+  }
+  
+  .card-title {
+    font-size: 1.5rem;
+  }
+  
+  .header-icon {
+    font-size: 2.5rem;
+  }
+  
+  .input-field .prefix {
+    font-size: 1.25rem;
+    top: 0.5rem;
+  }
+  
+  .submit-btn {
+    height: 44px;
+    font-size: 0.875rem;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 992px) {
+  .container {
+    max-width: 450px;
+  }
+}
+
+/* ----------------------------------------
+   Accessibility Enhancements
+   ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible styles for keyboard navigation */
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-text-primary: #000000;
+    --color-text-secondary: #333333;
+  }
+  
+  .input-field input,
+  .input-field textarea {
+    border-bottom-width: 2px;
+  }
+}
