@@ -6,6 +6,10 @@ A simple, elegant web client for sending push notifications via [ntfy](https://n
 ![No Build Tools](https://img.shields.io/badge/Build-None%20Required-green)
 ![GitHub Pages Ready](https://img.shields.io/badge/Deploy-GitHub%20Pages-blue)
 
+## 🚀 Demo
+
+**[Try it live →](https://lucasfm95.github.io/ntfy-sender/)**
+
 ## Features
 
 - **Clean Material Design UI** — Built with Materialize CSS for a modern look and feel
